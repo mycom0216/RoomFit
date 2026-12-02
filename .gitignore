@@ -1,0 +1,6 @@
+node_modules/
+data/
+*.zip
+tools/node_modules/
+evidence/rendered/
+evidence/ci-status-local.json

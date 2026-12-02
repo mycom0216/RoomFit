@@ -1,0 +1,38 @@
+[
+  {
+    "file": "개발일정표.docx",
+    "passed": true
+  },
+  {
+    "file": "데이터정의서.docx",
+    "passed": true
+  },
+  {
+    "file": "순서도.docx",
+    "passed": true
+  },
+  {
+    "file": "요구사항명세서.docx",
+    "passed": true
+  },
+  {
+    "file": "요구사항분석서.docx",
+    "passed": true
+  },
+  {
+    "file": "테스트결과서.docx",
+    "passed": true
+  },
+  {
+    "file": "포트폴리오.docx",
+    "passed": true
+  },
+  {
+    "file": "프로젝트결과보고서.docx",
+    "passed": true
+  },
+  {
+    "file": "프로젝트기획서.docx",
+    "passed": true
+  }
+]

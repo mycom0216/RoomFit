@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RoomFit · 먼저 놓아보는 나의 공간</title>
+    <meta name="theme-color" content="#3d6658" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"
+        >▧ <strong>Room<span>Fit</span></strong></a
+      ><span class="header-note">작은 방에도, 더 많은 가능성.</span>
+      <div class="header-actions">
+        <button id="importButton">파일 열기</button
+        ><button id="exportJson">배치 저장</button
+        ><button id="exportPng" class="primary">이미지 내보내기</button
+        ><input
+          id="importFile"
+          type="file"
+          accept=".json,application/json"
+          hidden
+        />
+      </div>
+    </header>
+    <div class="intro">
+      <div>
+        <p class="eyebrow">YOUR SPACE, BEFORE THE MOVE</p>
+        <h1>가구를 사기 전에,<br />먼저 놓아보세요.</h1>
+        <p>실제 치수로 배치하고, 내 방의 가능성을 발견하세요.</p>
+      </div>
+      <div class="intro-note">
+        <span>✳</span>
+        <p>끌어서 배치하고<br />돌려서 맞춰보세요.</p>
+        <small>모든 치수는 cm 기준입니다.</small>
+      </div>
+    </div>
+    <main>
+      <aside class="library panel">
+        <div class="section-heading">
+          <h2>가구 라이브러리</h2>
+          <span>8가지</span>
+        </div>
+        <p class="hint">가구를 누르면 방에 추가돼요.</p>
+        <div id="catalog" class="catalog"></div>
+        <div class="library-tip">
+          <strong>치수는 직접 바꿀 수 있어요</strong>
+          <p>
+            가구를 선택한 다음 실제 제품의<br />가로와 세로를 입력해 보세요.
+          </p>
+        </div>
+      </aside>
+      <section class="workspace panel">
+        <div class="workspace-top">
+          <div>
+            <strong id="roomTitle">나의 첫 번째 방</strong
+            ><span class="sample-tag" id="sampleTag">예시 배치</span>
+          </div>
+          <div class="history-tools">
+            <button id="undo" aria-label="실행 취소" title="Ctrl+Z">↶</button
+            ><button id="redo" aria-label="다시 실행" title="Ctrl+Shift+Z">
+              ↷</button
+            ><button id="clear" class="text-button">비우기</button>
+          </div>
+        </div>
+        <div class="canvas-toolbar">
+          <span>평면 배치</span
+          ><label
+            ><input type="checkbox" id="snap" checked /> 10cm 격자 맞춤</label
+          ><span id="roomSize"></span>
+        </div>
+        <div class="board-wrap">
+          <svg
+            id="board"
+            xmlns="http://www.w3.org/2000/svg"
+            role="group"
+            aria-label="가구 배치 평면도"
+          ></svg>
+        </div>
+        <div class="board-footer">
+          <span><i class="legend-item"></i>선택한 가구</span
+          ><span><i class="legend-error"></i>겹침 또는 방 밖</span
+          ><span>방향키: 1cm 이동 · Shift: 10cm</span>
+        </div>
+      </section>
+      <aside class="inspector panel">
+        <h2>공간 설정</h2>
+        <form id="roomForm">
+          <label
+            >공간 이름<input id="roomName" maxlength="40" required
+          /></label>
+          <div class="row">
+            <label
+              >가로 cm<input
+                id="roomW"
+                type="number"
+                min="180"
+                max="1200"
+                step="1"
+                required /></label
+            ><label
+              >세로 cm<input
+                id="roomH"
+                type="number"
+                min="180"
+                max="1200"
+                step="1"
+                required
+            /></label>
+          </div>
+          <button class="secondary wide">방 크기 적용</button>
+        </form>
+        <div class="inspector-divider"></div>
+        <div id="noSelection">
+          <span class="select-illustration">⌑</span>
+          <h3>어떤 가구를 살펴볼까요?</h3>
+          <p>도면에서 가구를 누르면<br />치수와 위치를 수정할 수 있어요.</p>
+        </div>
+        <form id="itemForm" hidden>
+          <div class="section-heading">
+            <h2>선택한 가구</h2>
+            <button type="button" id="deselect" class="text-button">
+              선택 해제
+            </button>
+          </div>
+          <label
+            >가구 이름<input id="itemName" maxlength="40" required
+          /></label>
+          <div class="row">
+            <label
+              >가로 cm<input
+                id="itemW"
+                type="number"
+                min="10"
+                max="600"
+                step="1"
+                required /></label
+            ><label
+              >세로 cm<input
+                id="itemH"
+                type="number"
+                min="10"
+                max="600"
+                step="1"
+                required
+            /></label>
+          </div>
+          <div class="row">
+            <label
+              >X cm<input
+                id="itemX"
+                type="number"
+                min="-600"
+                max="1800"
+                step="1"
+                required /></label
+            ><label
+              >Y cm<input
+                id="itemY"
+                type="number"
+                min="-600"
+                max="1800"
+                step="1"
+                required
+            /></label>
+          </div>
+          <button class="secondary wide" type="submit">치수와 위치 적용</button>
+          <div class="item-actions">
+            <button id="rotate" type="button">90° 회전</button
+            ><button id="duplicate" type="button">복제</button
+            ><button id="delete" type="button" class="danger">삭제</button>
+          </div>
+          <p id="rotation" class="hint"></p>
+        </form>
+      </aside>
+    </main>
+    <section class="summary">
+      <div class="metric">
+        <small>방 전체 면적</small><strong id="floorArea"></strong>
+      </div>
+      <div class="metric">
+        <small>가구를 제외한 평면 면적</small><strong id="freeArea"></strong>
+      </div>
+      <div class="metric">
+        <small>배치한 가구</small><strong id="itemCount"></strong>
+      </div>
+      <div class="warning-summary">
+        <strong id="warningTitle"></strong>
+        <p id="warnings" aria-live="polite"></p>
+      </div>
+    </section>
+    <footer>
+      <span id="saveStatus">브라우저에 자동 저장됩니다.</span
+      ><span
+        >2D 치수 검토용 · 문 여닫이, 높이, 실제 통행 폭은 별도 확인이
+        필요합니다.</span
+      >
+    </footer>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

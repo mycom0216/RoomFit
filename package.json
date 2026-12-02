@@ -1,0 +1,14 @@
+{
+  "name": "roomfit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RoomFit 가구 배치 시뮬레이터",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  }
+}
