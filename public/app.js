@@ -72,7 +72,12 @@ function drawFurniture(item, mini = false) {
     w = item.w,
     h = item.h,
     color = item.color;
-  const rect = (x, y, width, height, fill, rx = 4, stroke = "#ffffffaa") =>
+  const rect = (x, y, width, height, fill, rx = 4, stroke = "#ffffffaa") => {
+    // Decorative insets are designed for preset sizes; small custom sizes can
+    // leave no room for a detail. Never render a negative or out-of-bounds rect.
+    width = Math.min(width, w - x);
+    height = Math.min(height, h - y);
+    if (width <= 0 || height <= 0) return;
     group.append(
       svg("rect", {
         x,
@@ -85,6 +90,7 @@ function drawFurniture(item, mini = false) {
         "stroke-width": 1.3,
       }),
     );
+  };
   if (item.kind === "table" || item.kind === "plant") {
     group.append(
       svg("ellipse", {

@@ -6,16 +6,25 @@ const path = require("node:path");
 (async () => {
   const root = path.resolve(__dirname, "..");
   const browser = await chromium.launch({
-    executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    executablePath:
+      process.env.CHROME_BIN ||
+      (process.platform === "win32"
+        ? "C:/Program Files/Google/Chrome/Application/chrome.exe"
+        : undefined),
     headless: true,
   });
   try {
+    await fs.mkdir(path.join(root, "data"), { recursive: true });
+    await fs.mkdir(path.join(root, "evidence"), { recursive: true });
     const page = await browser.newPage({
       viewport: { width: 1440, height: 1100 },
     });
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto("http://127.0.0.1:3300");
+    page.on("console", (m) => {
+      if (m.type() === "error") errors.push(m.text());
+    });
+    await page.goto(process.env.ROOMFIT_URL || "http://127.0.0.1:3300");
     await page.locator(".furniture").first().waitFor();
     assert.equal(await page.locator(".furniture").count(), 5);
     await page.screenshot({
@@ -34,6 +43,16 @@ const path = require("node:path");
     assert.equal(await page.locator(".furniture").count(), 7);
     await page.locator("#undo").click();
     await page.locator('[data-id="bed-1"]').click();
+    const originalW = await page.locator("#itemW").inputValue();
+    const originalH = await page.locator("#itemH").inputValue();
+    await page.locator("#itemW").fill("10");
+    await page.locator("#itemH").fill("10");
+    await page.locator("#itemForm button[type=submit]").click();
+    assert.deepEqual(await page.locator('[data-id="bed-1"] g rect').evaluateAll(
+      (rows) => rows.map((row) => [+row.getAttribute("width"), +row.getAttribute("height")]),
+    ), [[10, 10]]);
+    await page.locator("#itemW").fill(originalW);
+    await page.locator("#itemH").fill(originalH);
     await page.locator("#itemName").fill("나의 침대");
     await page.locator("#itemX").fill("0");
     await page.locator("#itemY").fill("0");
@@ -115,6 +134,7 @@ const path = require("node:path");
             "복제",
             "실행 취소 및 다시 실행",
             "치수·이름 수정",
+            "최소 크기 가구도 SVG 오류 없이 표시",
             "새로고침 저장 복구",
             "실제 포인터 드래그와 10cm 맞춤",
             "JSON 저장 및 가져오기",
