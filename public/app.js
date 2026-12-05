@@ -316,6 +316,7 @@ function render() {
       }),
     );
     const art = drawFurniture(item);
+    // SVG가 원점 기준으로 회전하면 도형 일부가 음수 좌표로 이동한다. 각도별 평행 이동을 함께 줘 외곽의 왼쪽 위를 가구 위치에 맞춘다.
     const transform = {
       0: "",
       90: `translate(${item.h} 0) rotate(90)`,
@@ -420,6 +421,7 @@ $("board").addEventListener("pointermove", (e) => {
   drag.moved = true;
   render();
 });
+// 이동 중에는 화면만 갱신하고, 손을 뗄 때 한 번만 저장한다. 되돌리기 한 번으로 전체 끌기 동작을 취소할 수 있다.
 function finishDrag() {
   if (drag?.moved && JSON.stringify(drag.start) !== JSON.stringify(state)) {
     history.push(drag.start);
@@ -432,6 +434,7 @@ function finishDrag() {
   render();
 }
 $("board").addEventListener("pointerup", finishDrag);
+// 터치 제스처가 취소된 경우에는 저장하지 않고 포인터를 누르기 전 배치를 복구한다.
 $("board").addEventListener("pointercancel", () => {
   if (drag) state = drag.start;
   drag = null;
