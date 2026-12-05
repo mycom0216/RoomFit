@@ -83,6 +83,7 @@ p.defineSlideMaster({
   },
 });
 const seen = new Set();
+// 공통 배경과 서식을 슬라이드 진입점에서 적용해 각 본문 슬라이드가 테마를 중복 정의하지 않게 한다.
 function slide(title, section = "프로젝트") {
   if (!seen.has(section)) {
     p.addSection({ title: section });

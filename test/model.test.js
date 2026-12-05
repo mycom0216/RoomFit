@@ -36,6 +36,7 @@ test("회전 후 방 경계와 정확한 접촉을 구분한다", () => {
   assert.equal(outside({ ...a, rotation: 90 }, { w: 100, h: 50 }), true);
   assert.equal(outside({ ...a, x: -1 }, { w: 100, h: 50 }), true);
 });
+// 합집합 면적 검증이다. 두 가구의 면적을 단순 합산하는 구현이면 이 사례에서 실패한다.
 test("중첩된 두 가구 면적은 한 번만 센다", () =>
   assert.equal(occupiedArea([a, { ...a, x: 50 }], { w: 200, h: 200 }), 7500));
 test("방 밖 면적을 제외하고 빈 방은 0이다", () => {

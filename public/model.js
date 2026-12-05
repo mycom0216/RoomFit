@@ -39,6 +39,7 @@ export function occupiedArea(items, room) {
       y2: Math.min(room.h, b.y + b.h),
     }))
     .filter((b) => b.x2 > b.x1 && b.y2 > b.y1);
+  // 가구 외곽의 좌우 경계 사이에서는 포함되는 y구간이 일정하다. 그 경계들만 잘라 계산하면 모든 단위 칸을 훑을 필요가 없다.
   const xs = [...new Set(rects.flatMap((b) => [b.x1, b.x2]))].sort(
     (a, b) => a - b,
   );
@@ -48,6 +49,7 @@ export function occupiedArea(items, room) {
       .filter((b) => b.x1 < xs[i] && b.x2 > xs[i - 1])
       .map((b) => [b.y1, b.y2])
       .sort((a, b) => a[0] - b[0]);
+    // 각 띠에서 정렬된 y구간을 병합한다. 겹치는 가구의 면적을 두 번 세지 않기 위한 단계다.
     let length = 0,
       start = null,
       end = null;
@@ -100,6 +102,7 @@ export function validate(raw) {
       !/^#[0-9a-f]{6}$/i.test(item.color)
     )
       throw new Error("가구 정보가 올바르지 않습니다.");
+    // 배치에서 ID는 선택·이동의 기준이다. 중복을 거절해야 한 가구를 고쳤을 때 다른 가구에 적용되지 않는다.
     ids.add(item.id);
     return {
       id: item.id,

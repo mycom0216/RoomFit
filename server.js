@@ -27,6 +27,7 @@ export function createApp() {
       );
       if (!file.startsWith(root.endsWith(sep) ? root : root + sep))
         throw new Error();
+      // 정적 경로 경계 확인에 더해 브라우저에 제공할 파일 유형도 허용 목록으로 제한한다.
       const mime = {
         html: "text/html; charset=utf-8",
         css: "text/css; charset=utf-8",

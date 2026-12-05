@@ -17,6 +17,7 @@ s.getRange("A2").values = [
 s.getRange("A4:F4").values = [
   ["작업", "시작일", "종료일", "달력 일수", "상태", "산출물"],
 ];
+// 엑셀은 날짜를 일련번호로 저장한다. 일정의 날짜 표시와 정렬이 문자열 비교에 의존하지 않게 변환한다.
 const serial = (date) =>
   (Date.parse(date + "T00:00:00Z") - Date.UTC(1899, 11, 30)) / 86400000;
 const rows = input.schedule.map(([name, start, end, status, result]) => [

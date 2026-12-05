@@ -1,3 +1,4 @@
+# PDF 변환은 Word 또는 PowerPoint가 설치된 Windows 환경에서 수행하는 문서 제작 단계다.
 # 설치된 Word와 PowerPoint에서 원본 Office 파일을 PDF로 내보냅니다.
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot

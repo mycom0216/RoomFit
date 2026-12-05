@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createApp } from "../server.js";
+// 실제 HTTP 요청으로 화면과 소스 노출 경계, 허용된 메서드를 함께 확인한다.
 test("HTTP 정적 파일·보안 헤더·소스 비공개·메서드 제한", async () => {
   const server = createApp();
   await new Promise((r) => server.listen(0, "127.0.0.1", r));

@@ -39,6 +39,7 @@ const svg = (tag, attrs = {}, label) => {
   if (label !== undefined) node.textContent = label;
   return node;
 };
+// 레이아웃은 서버로 보내지 않고 브라우저 저장소에 쓴다. 저장이 차단된 경우에도 파일로 내보낼 수 있다.
 function persist() {
   try {
     localStorage.setItem(storageKey, JSON.stringify(state));
@@ -51,6 +52,7 @@ function persist() {
     toast("브라우저 저장 공간을 사용할 수 없습니다.");
   }
 }
+// 상태를 수정하기 전에 깊은 복사본을 보관한다. 되돌린 뒤 새 편집을 시작하면 기존 다시 실행 기록을 버린다.
 function checkpoint() {
   history.push(clone(state));
   if (history.length > 80) history.shift();
@@ -195,6 +197,7 @@ for (const preset of presets) {
   };
   $("catalog").append(button);
 }
+// SVG의 좌표는 CSS 픽셀이 아니라 viewBox의 방 좌표다. 배치 모델의 cm 값을 그대로 그릴 수 있다.
 function render() {
   const board = $("board"),
     pad = 40;

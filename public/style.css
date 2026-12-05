@@ -32,6 +32,7 @@ button:disabled {
   opacity: 0.4;
   cursor: default;
 }
+/* 키보드로 포커스를 옮길 때 현재 조작 위치를 볼 수 있게 한다. */
 button:focus-visible,
 input:focus-visible,
 a:focus-visible {

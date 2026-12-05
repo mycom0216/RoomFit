@@ -10,6 +10,7 @@ from reportlab.pdfgen.canvas import Canvas
 ROOT=Path(__file__).resolve().parents[1]; OUT=ROOT/'docs'; OUT.mkdir(exist_ok=True)
 DATE='2026년 12월 2일'; DEADLINE='2026년 12월 30일'
 def F(size):return ImageFont.truetype('C:/Windows/Fonts/malgun.ttf',size)
+# 노드 상자와 연결선을 입력으로 받아 문서에서 다시 쓸 동일한 도식 이미지를 그린다.
 def diagram(name,title,boxes,edges,size=(1800,1050)):
  im=Image.new('RGB',size,'#f5f8f6');d=ImageDraw.Draw(im);d.text((65,45),title,font=F(40),fill='#243f31')
  for start,end,label in edges:
