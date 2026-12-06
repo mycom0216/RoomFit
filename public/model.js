@@ -17,6 +17,8 @@ export const bounds = (item) => ({
   h: item.rotation % 180 ? item.w : item.h,
 });
 /** 테두리가 닿기만 하는 배치는 겹침이 아닙니다. 원형 물체도 외접 사각형으로 보수적으로 판정합니다. */
+// 두 가구의 x 방향 구간과 y 방향 구간이 모두 겹쳐야 실제 면적이 겹칩니다.
+// 한 축만 겹치거나 모서리만 맞닿는 배치와 실제로 겹치는 배치를 따로 확인하세요.
 export function overlaps(a, b) {
   a = bounds(a);
   b = bounds(b);
